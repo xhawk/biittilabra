@@ -16,6 +16,46 @@ export async function resumeAudioContext(): Promise<void> {
   }
 }
 
+// Load audio sample from URL and decode to AudioBuffer
+async function loadSample(url: string): Promise<AudioBuffer> {
+  const ctx = getAudioContext();
+  const response = await fetch(url);
+  const arrayBuffer = await response.arrayBuffer();
+  return ctx.decodeAudioData(arrayBuffer);
+}
+
+// Create pitch-shifted version of a buffer by changing playback rate
+async function createPitchShiftedBuffer(originalBuffer: AudioBuffer, pitchRatio: number): Promise<AudioBuffer> {
+  const ctx = getAudioContext();
+  // Create offline context to render the pitch-shifted audio
+  const offlineCtx = new OfflineAudioContext(
+    originalBuffer.numberOfChannels,
+    Math.ceil(originalBuffer.length / pitchRatio),
+    ctx.sampleRate
+  );
+  
+  const source = offlineCtx.createBufferSource();
+  source.buffer = originalBuffer;
+  source.playbackRate.value = pitchRatio;
+  source.connect(offlineCtx.destination);
+  source.start(0);
+  
+  return offlineCtx.startRendering();
+}
+
+// Cache for loaded samples
+const sampleCache: Map<string, AudioBuffer> = new Map();
+
+async function getOrLoadSample(sampleName: string): Promise<AudioBuffer> {
+  if (sampleCache.has(sampleName)) {
+    return sampleCache.get(sampleName)!;
+  }
+  
+  const buffer = await loadSample(`/sounds/${sampleName}.wav`);
+  sampleCache.set(sampleName, buffer);
+  return buffer;
+}
+
 // Generate a kick drum sound programmatically
 export function createKickSound(variant: 'hi' | 'lo'): AudioBuffer {
   const ctx = getAudioContext();
@@ -110,6 +150,18 @@ export function createHiHatSound(variant: 'hi' | 'lo'): AudioBuffer {
   return buffer;
 }
 
+// Create clap sound from sample (hi = original, lo = pitch-shifted down)
+export async function createClapSound(variant: 'hi' | 'lo'): Promise<AudioBuffer> {
+  const originalBuffer = await getOrLoadSample('clap');
+  
+  if (variant === 'hi') {
+    return originalBuffer;
+  }
+  
+  // Lo variant: pitch down by ~5 semitones (ratio ≈ 0.67)
+  return createPitchShiftedBuffer(originalBuffer, 0.67);
+}
+
 // Sound cache
 const soundCache: Map<string, AudioBuffer> = new Map();
 
@@ -117,7 +169,7 @@ function getCacheKey(soundType: string, variant: 'hi' | 'lo'): string {
   return `${soundType}-${variant}`;
 }
 
-export function getOrCreateSound(soundType: string, variant: 'hi' | 'lo'): AudioBuffer {
+export async function getOrCreateSound(soundType: string, variant: 'hi' | 'lo'): Promise<AudioBuffer> {
   const key = getCacheKey(soundType, variant);
   
   if (soundCache.has(key)) {
@@ -136,6 +188,9 @@ export function getOrCreateSound(soundType: string, variant: 'hi' | 'lo'): Audio
     case 'hihat':
       buffer = createHiHatSound(variant);
       break;
+    case 'clap':
+      buffer = await createClapSound(variant);
+      break;
     default:
       buffer = createKickSound(variant);
   }
@@ -144,9 +199,9 @@ export function getOrCreateSound(soundType: string, variant: 'hi' | 'lo'): Audio
   return buffer;
 }
 
-export function playSound(soundType: string, variant: 'hi' | 'lo', volume: number = 1.0): void {
+export async function playSound(soundType: string, variant: 'hi' | 'lo', volume: number = 1.0): Promise<void> {
   const ctx = getAudioContext();
-  const buffer = getOrCreateSound(soundType, variant);
+  const buffer = await getOrCreateSound(soundType, variant);
   
   const source = ctx.createBufferSource();
   const gainNode = ctx.createGain();

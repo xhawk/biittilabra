@@ -1,16 +1,16 @@
-export type SoundVariant = 'hi' | 'lo';
-
 export interface Sound {
   id: string;
   name: string;
-  variant: SoundVariant;
 }
 
 export interface Track {
   id: string;
   name: string;
-  sound: Sound;
+  soundId: string;
+  soundName: string;
+  variant: 'hi' | 'lo';
   steps: boolean[];
+  editable: boolean;
 }
 
 export interface Song {
@@ -24,32 +24,30 @@ export const AVAILABLE_SOUNDS: { id: string; name: string }[] = [
   { id: 'kick', name: 'Kick' },
   { id: 'snare', name: 'Snare' },
   { id: 'hihat', name: 'Hi-Hat' },
+  { id: 'clap', name: 'Clap' },
 ];
 
 export function createDefaultSong(): Song {
+  const defaultTracks: Track[] = [];
+  
+  for (const sound of AVAILABLE_SOUNDS) {
+    for (const variant of ['lo', 'hi'] as const) {
+      defaultTracks.push({
+        id: `${sound.id}-${variant}`,
+        name: `${sound.name} ${variant === 'hi' ? 'Hi' : 'Lo'}`,
+        soundId: sound.id,
+        soundName: sound.name,
+        variant,
+        steps: Array(16).fill(false),
+        editable: false,
+      });
+    }
+  }
+
   return {
     tempo: 120,
     steps: 16,
-    tracks: [
-      {
-        id: 'track-1',
-        name: 'Kick',
-        sound: { id: 'kick', name: 'Kick', variant: 'lo' },
-        steps: Array(16).fill(false),
-      },
-      {
-        id: 'track-2',
-        name: 'Snare',
-        sound: { id: 'snare', name: 'Snare', variant: 'lo' },
-        steps: Array(16).fill(false),
-      },
-      {
-        id: 'track-3',
-        name: 'Hi-Hat',
-        sound: { id: 'hihat', name: 'Hi-Hat', variant: 'hi' },
-        steps: Array(16).fill(false),
-      },
-    ],
+    tracks: defaultTracks,
   };
 }
 
