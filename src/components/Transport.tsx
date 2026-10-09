@@ -85,14 +85,10 @@ export const Transport = memo(function Transport({
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#aaa' }}>
         <label style={{ fontSize: '14px', whiteSpace: 'nowrap' }}>
           Tempo:
-          <input
-            type="number"
+          <select
             value={tempo}
-            onChange={(e) => onTempoChange(parseInt(e.target.value) || 120)}
-            min="60"
-            max="240"
+            onChange={(e) => onTempoChange(parseInt(e.target.value))}
             style={{
-              width: '70px',
               marginLeft: '8px',
               padding: '6px 8px',
               backgroundColor: '#0f3460',
@@ -101,10 +97,27 @@ export const Transport = memo(function Transport({
               color: '#eee',
               fontSize: '14px',
               fontFamily: 'inherit',
+              cursor: 'pointer',
               outline: 'none',
-              textAlign: 'center',
             }}
-          />
+          >
+            <option value={60}>60</option>
+            <option value={70}>70</option>
+            <option value={80}>80</option>
+            <option value={90}>90</option>
+            <option value={100}>100</option>
+            <option value={110}>110</option>
+            <option value={120}>120</option>
+            <option value={128}>128</option>
+            <option value={130}>130</option>
+            <option value={140}>140</option>
+            <option value={150}>150</option>
+            <option value={160}>160</option>
+            <option value={170}>170</option>
+            <option value={180}>180</option>
+            <option value={200}>200</option>
+            <option value={240}>240</option>
+          </select>
           BPM
         </label>
       </div>

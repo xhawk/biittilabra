@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Song, Track, createDefaultSong, generateId } from '../types';
+import type { Song } from '../types';
+import { createDefaultSong } from '../types';
 
 export function useSong() {
   const [song, setSong] = useState<Song>(createDefaultSong);
@@ -34,16 +35,28 @@ export function useSong() {
     setPlayhead(0);
   }, []);
 
-  const addTrack = useCallback((soundId: string, soundName: string, variant: 'hi' | 'lo' = 'lo') => {
+  const addTrack = useCallback((soundId: string, soundName: string) => {
     setSong((prev) => ({
       ...prev,
       tracks: [
         ...prev.tracks,
         {
-          id: generateId(),
-          name: soundName,
-          sound: { id: soundId, name: soundName, variant },
+          id: `${soundId}-lo`,
+          name: `${soundName} Lo`,
+          soundId,
+          soundName,
+          variant: 'lo' as const,
           steps: Array(prev.steps).fill(false),
+          editable: true,
+        },
+        {
+          id: `${soundId}-hi`,
+          name: `${soundName} Hi`,
+          soundId,
+          soundName,
+          variant: 'hi' as const,
+          steps: Array(prev.steps).fill(false),
+          editable: true,
         },
       ],
     }));
@@ -53,15 +66,6 @@ export function useSong() {
     setSong((prev) => ({
       ...prev,
       tracks: prev.tracks.filter((t) => t.id !== trackId),
-    }));
-  }, []);
-
-  const setSoundVariant = useCallback((trackId: string, variant: 'hi' | 'lo') => {
-    setSong((prev) => ({
-      ...prev,
-      tracks: prev.tracks.map((track) =>
-        track.id === trackId ? { ...track, sound: { ...track.sound, variant } } : track
-      ),
     }));
   }, []);
 
@@ -100,7 +104,6 @@ export function useSong() {
     setSteps,
     addTrack,
     removeTrack,
-    setSoundVariant,
     setTrackName,
     advancePlayhead,
     resetPlayhead,

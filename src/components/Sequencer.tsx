@@ -1,7 +1,6 @@
-import { memo } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { TrackRow } from './TrackRow';
 import { Transport } from './Transport';
-import { AddTrack } from './AddTrack';
 import { useSong } from '../hooks/useSong';
 import { useSequencer } from '../hooks/useSequencer';
 import { useAudio } from '../hooks/useAudio';
@@ -14,16 +13,53 @@ export const Sequencer = memo(function Sequencer() {
     toggleStep,
     setTempo,
     setSteps,
-    addTrack,
     removeTrack,
-    setSoundVariant,
     setTrackName,
     togglePlay,
     stop,
+    advancePlayhead,
   } = useSong();
 
-  useSequencer();
-  useAudio();
+  const { triggerSound, initializeAudio, isInitialized } = useAudio();
+
+  // Debug: log state changes
+  useEffect(() => {
+    console.log('[Sequencer] isPlaying:', isPlaying, 'isInitialized:', isInitialized);
+  }, [isPlaying, isInitialized]);
+
+  useSequencer({ 
+    triggerSound, 
+    isInitialized, 
+    isPlaying,
+    advancePlayhead,
+    stop,
+    song,
+    playhead,
+  });
+
+  // Handle play button click - ensure audio is initialized
+  const handleTogglePlay = useCallback(() => {
+    console.log('[Sequencer] Play button clicked');
+    // Call both synchronously so React can batch the state updates
+    initializeAudio();
+    togglePlay();
+  }, [initializeAudio, togglePlay]);
+
+  // Wrapper to play sound when step is toggled ON
+  const handleToggleStep = useCallback(
+    (trackId: string, stepIndex: number) => {
+      const track = song.tracks.find((t) => t.id === trackId);
+      const wasActive = track?.steps[stepIndex];
+      
+      toggleStep(trackId, stepIndex);
+      
+      // Play sound only when step is turned ON (not when turned off)
+      if (track && !wasActive) {
+        void triggerSound(track.soundId, track.variant);
+      }
+    },
+    [song.tracks, toggleStep, triggerSound]
+  );
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#1a1a2e', color: '#eee' }}>
@@ -32,36 +68,34 @@ export const Sequencer = memo(function Sequencer() {
         isPlaying={isPlaying}
         tempo={song.tempo}
         steps={song.steps}
-        onTogglePlay={togglePlay}
+        onTogglePlay={handleTogglePlay}
         onStop={stop}
         onTempoChange={setTempo}
         onStepsChange={setSteps}
       />
 
-      {/* Add Track */}
-      <AddTrack onAddTrack={addTrack} />
-
       {/* Track Grid */}
       <div style={{ padding: '16px 24px', maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', paddingLeft: '100px' }}>
+        <div style={{ display: 'flex', gap: '4px', marginBottom: '16px', paddingLeft: '112px' }}>
           {Array.from({ length: song.steps }, (_, i) => (
             <div
               key={i}
               style={{
-                width: '28px',
-                height: '24px',
+                flex: '1 1 0',
+                height: '56px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '11px',
+                fontSize: '12px',
                 color: i === playhead ? '#e94560' : '#555',
                 fontWeight: i === playhead ? 'bold' : 'normal',
                 backgroundColor: i === playhead ? 'rgba(233, 69, 96, 0.1)' : 'transparent',
-                borderRadius: '4px',
+                borderRadius: '6px',
                 border: i % 4 === 3 ? '1px solid #0f3460' : 'none',
                 borderLeft: 'none',
                 borderRight: 'none',
                 transition: 'all 0.05s',
+                minWidth: '0',
               }}
             >
               {i + 1}
@@ -75,8 +109,7 @@ export const Sequencer = memo(function Sequencer() {
               key={track.id}
               track={track}
               playhead={playhead}
-              onToggleStep={(stepIndex) => toggleStep(track.id, stepIndex)}
-              onSoundVariantChange={(variant) => setSoundVariant(track.id, variant)}
+              onToggleStep={(stepIndex) => handleToggleStep(track.id, stepIndex)}
               onNameChange={(name) => setTrackName(track.id, name)}
               onRemove={() => removeTrack(track.id)}
             />

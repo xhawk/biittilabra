@@ -1,32 +1,81 @@
-# React + TypeScript + Vite
+# Biittilabra
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based step sequencer and drum machine built with React, TypeScript, and Vite. Create beats, sequence patterns, and jam in your browser.
 
-Currently, two official plugins are available:
+![Biittilabra Screenshot](src/assets/hero.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **16-step sequencer** with adjustable pattern length (8–32 steps)
+- **Built-in drum sounds**: Kick, Snare, Hi-Hat (open/closed), Clap
+- **Per-track Hi/Lo variants** for sound variation
+- **Tempo control** (60–200 BPM)
+- **Click-to-toggle step programming**
+- **Track naming and removal**
+- **Real-time audio playback** via Web Audio API
+- **Keyboard-friendly** dark UI
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick Start
 
-## Expanding the Oxlint configuration
+```bash
+# Install dependencies
+npm install
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+# Start development server
+npm run dev
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Lint code
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Usage
+
+1. Click **Play** to start/stop the sequencer
+2. Click steps in the grid to toggle them on/off
+3. Adjust **Tempo** and **Steps** in the transport bar
+4. Rename tracks by clicking their names
+5. Remove tracks with the × button
+
+## Tech Stack
+
+- **React 19** + **TypeScript**
+- **Vite 8** for fast dev/build
+- **Web Audio API** for sample playback
+- **Oxlint** for linting
+- Zero external UI libraries — plain CSS
+
+## Project Structure
+
+```
+src/
+├── components/       # React components
+│   ├── Sequencer.tsx    # Main sequencer view
+│   ├── TrackRow.tsx     # Individual track row
+│   ├── StepButton.tsx   # Single step button
+│   ├── Transport.tsx    # Play/stop/tempo/steps controls
+│   └── AddTrack.tsx     # Add new track dialog
+├── hooks/            # Custom React hooks
+│   ├── useSong.ts       # Song state management
+│   ├── useSequencer.ts  # Sequencer timing logic
+│   └── useAudio.ts      # Web Audio API wrapper
+├── utils/
+│   └── audio.ts         # Audio buffer loading
+├── types/
+│   └── index.ts         # TypeScript types
+├── App.tsx
+└── main.tsx
+```
+
+## Audio
+
+Samples are loaded from `public/sounds/` on first play. The app uses `AudioContext` with a gain node for master volume. All samples are mono WAV files.
+
+## License
+
+MIT
