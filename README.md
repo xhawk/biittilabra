@@ -7,7 +7,7 @@ A browser-based step sequencer and drum machine built with React, TypeScript, an
 ## Features
 
 - **16-step sequencer** with adjustable pattern length (8–32 steps)
-- **Built-in drum sounds**: Kick, Snare, Hi-Hat (open/closed), Clap
+- **Built-in drum sounds**: Kick, Snare, Hi-Hat (open/closed), Clap, Tom (Hi/Lo)
 - **Per-track Hi/Lo variants** for sound variation
 - **Tempo control** (60–200 BPM)
 - **Click-to-toggle step programming**

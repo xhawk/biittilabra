@@ -25,6 +25,7 @@ export const AVAILABLE_SOUNDS: { id: string; name: string }[] = [
   { id: 'snare', name: 'Snare' },
   { id: 'hihat', name: 'Hi-Hat' },
   { id: 'clap', name: 'Clap' },
+  { id: 'tom', name: 'Tom' },
 ];
 
 export function createDefaultSong(): Song {

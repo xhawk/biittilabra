@@ -162,6 +162,18 @@ export async function createClapSound(variant: 'hi' | 'lo'): Promise<AudioBuffer
   return createPitchShiftedBuffer(originalBuffer, 0.67);
 }
 
+// Create tom sound from sample (hi = original, lo = pitch-shifted down)
+export async function createTomSound(variant: 'hi' | 'lo'): Promise<AudioBuffer> {
+  const originalBuffer = await getOrLoadSample('tom');
+  
+  if (variant === 'hi') {
+    return originalBuffer;
+  }
+  
+  // Lo variant: pitch down by ~5 semitones (ratio ≈ 0.67) to sound deeper/lower
+  return createPitchShiftedBuffer(originalBuffer, 0.67);
+}
+
 // Sound cache
 const soundCache: Map<string, AudioBuffer> = new Map();
 
@@ -190,6 +202,9 @@ export async function getOrCreateSound(soundType: string, variant: 'hi' | 'lo'):
       break;
     case 'clap':
       buffer = await createClapSound(variant);
+      break;
+    case 'tom':
+      buffer = await createTomSound(variant);
       break;
     default:
       buffer = createKickSound(variant);
