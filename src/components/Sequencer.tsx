@@ -18,6 +18,9 @@ export const Sequencer = memo(function Sequencer() {
     togglePlay,
     stop,
     advancePlayhead,
+    exportSong,
+    importSong,
+    newSong,
   } = useSong();
 
   const { triggerSound, initializeAudio, isInitialized } = useAudio();
@@ -44,6 +47,20 @@ export const Sequencer = memo(function Sequencer() {
     initializeAudio();
     togglePlay();
   }, [initializeAudio, togglePlay]);
+
+  // Handle open file
+  const handleOpen = useCallback(() => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        importSong(file);
+      }
+    };
+    input.click();
+  }, [importSong]);
 
   // Wrapper to play sound when step is toggled ON
   const handleToggleStep = useCallback(
@@ -72,6 +89,9 @@ export const Sequencer = memo(function Sequencer() {
         onStop={stop}
         onTempoChange={setTempo}
         onStepsChange={setSteps}
+        onSave={exportSong}
+        onOpen={handleOpen}
+        onNew={newSong}
       />
 
       {/* Track Grid */}

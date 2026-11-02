@@ -8,6 +8,9 @@ interface TransportProps {
   onStop: () => void;
   onTempoChange: (tempo: number) => void;
   onStepsChange: (steps: number) => void;
+  onSave: () => void;
+  onOpen: () => void;
+  onNew: () => void;
 }
 
 export const Transport = memo(function Transport({
@@ -18,6 +21,9 @@ export const Transport = memo(function Transport({
   onStop,
   onTempoChange,
   onStepsChange,
+  onSave,
+  onOpen,
+  onNew,
 }: TransportProps) {
   return (
     <div
@@ -78,6 +84,103 @@ export const Transport = memo(function Transport({
           aria-label={!isPlaying ? 'Stopped' : 'Stop'}
         >
           ⏹
+        </button>
+      </div>
+
+      {/* New, Open, and Save buttons */}
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <button
+          onClick={onNew}
+          style={{
+            padding: '8px 20px',
+            backgroundColor: '#0f3460',
+            border: '1px solid #1a1a2e',
+            borderRadius: '4px',
+            color: '#eee',
+            fontSize: '14px',
+            fontFamily: 'inherit',
+            cursor: 'pointer',
+            fontWeight: 600,
+            transition: 'background-color 0.2s, transform 0.1s, box-shadow 0.2s',
+            boxShadow: 'none',
+          }}
+          onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
+          onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = '#f39c12';
+            e.currentTarget.style.boxShadow = '0 0 12px #f39c12';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = '#0f3460';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+          aria-label="New song"
+          title="Create a new song"
+        >
+          ✨ New
+        </button>
+        <button
+          onClick={onOpen}
+          style={{
+            padding: '8px 20px',
+            backgroundColor: '#0f3460',
+            border: '1px solid #1a1a2e',
+            borderRadius: '4px',
+            color: '#eee',
+            fontSize: '14px',
+            fontFamily: 'inherit',
+            cursor: 'pointer',
+            fontWeight: 600,
+            transition: 'background-color 0.2s, transform 0.1s, box-shadow 0.2s',
+            boxShadow: 'none',
+          }}
+          onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
+          onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = '#4ecca3';
+            e.currentTarget.style.boxShadow = '0 0 12px #4ecca3';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = '#0f3460';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+          aria-label="Open song"
+          title="Open JSON file"
+        >
+          📂 Open
+        </button>
+        <button
+          onClick={onSave}
+          style={{
+            padding: '8px 20px',
+            backgroundColor: '#0f3460',
+            border: '1px solid #1a1a2e',
+            borderRadius: '4px',
+            color: '#eee',
+            fontSize: '14px',
+            fontFamily: 'inherit',
+            cursor: 'pointer',
+            fontWeight: 600,
+            transition: 'background-color 0.2s, transform 0.1s, box-shadow 0.2s',
+            boxShadow: 'none',
+          }}
+          onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
+          onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = '#e94560';
+            e.currentTarget.style.boxShadow = '0 0 12px #e94560';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = '#0f3460';
+            e.currentTarget.style.boxShadow = 'none';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+          aria-label="Save song"
+          title="Save song as JSON"
+        >
+          💾 Save
         </button>
       </div>
 

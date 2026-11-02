@@ -95,6 +95,68 @@ export function useSong() {
     resetPlayhead();
   }, [resetPlayhead]);
 
+  const exportSong = useCallback(() => {
+    const dataStr = JSON.stringify(song, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `trax-song-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, [song]);
+
+  const importSong = useCallback((file: File) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const importedSong: unknown = JSON.parse(e.target?.result as string);
+        
+        // Validate the imported song structure
+        if (importedSong && typeof importedSong === 'object') {
+          const songObj = importedSong as Record<string, unknown>;
+          
+          if (typeof songObj.tempo === 'number' && 
+              typeof songObj.steps === 'number' && 
+              Array.isArray(songObj.tracks)) {
+            
+            const validSteps = [8, 16, 32].includes(songObj.steps as number) 
+              ? songObj.steps as number 
+              : 16;
+            
+            setSong({
+              tempo: Math.max(60, Math.min(240, songObj.tempo as number)),
+              steps: validSteps,
+              tracks: (songObj.tracks as Array<Record<string, unknown>>).map(t => ({
+                id: t.id as string,
+                name: t.name as string,
+                soundId: t.soundId as string,
+                soundName: t.soundName as string,
+                variant: (t.variant === 'hi' ? 'hi' : 'lo') as 'hi' | 'lo',
+                steps: (t.steps as boolean[]) || Array(validSteps).fill(false),
+                editable: (t.editable as boolean) || false,
+              })),
+            });
+            setPlayhead(0);
+            setIsPlaying(false);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to import song:', error);
+        alert('Failed to import song. Please check the file format.');
+      }
+    };
+    reader.readAsText(file);
+  }, []);
+
+  const newSong = useCallback(() => {
+    setSong(createDefaultSong());
+    setPlayhead(0);
+    setIsPlaying(false);
+  }, []);
+
   return {
     song,
     playhead,
@@ -109,5 +171,8 @@ export function useSong() {
     resetPlayhead,
     togglePlay,
     stop,
+    exportSong,
+    importSong,
+    newSong,
   };
 }
