@@ -184,6 +184,28 @@ export const Transport = memo(function Transport({
         </button>
       </div>
 
+      {/* App title centered */}
+      <div
+        style={{
+          flex: '1 1 auto',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <h1
+          style={{
+            margin: 0,
+            fontSize: '20px',
+            fontWeight: 700,
+            color: '#fff',
+            fontFamily: 'inherit',
+          }}
+        >
+          Biittilabra
+        </h1>
+      </div>
+
       {/* Tempo control */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#aaa' }}>
         <label style={{ fontSize: '14px', whiteSpace: 'nowrap' }}>
