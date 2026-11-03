@@ -74,7 +74,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
         aria-label="Menu"
         aria-expanded={isOpen}
       >
-        <div style={{ lineHeight: 1 }}>
+        <div style={{ lineHeight: 1, transform: 'translateY(-1px)' }}>
           {isOpen ? '✕' : '☰'}
         </div>
       </button>
