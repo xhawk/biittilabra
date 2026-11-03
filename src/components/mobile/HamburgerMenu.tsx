@@ -73,7 +73,9 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
         aria-label="Menu"
         aria-expanded={isOpen}
       >
-        {isOpen ? '✕' : '☰'}
+        <span style={{ position: 'relative', top: '-3px' }}>
+          {isOpen ? '✕' : '☰'}
+        </span>
       </button>
 
       {/* Menu dropdown */}
