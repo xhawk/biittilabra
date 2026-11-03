@@ -62,7 +62,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
           backgroundColor: isOpen ? '#0f3460' : '#2a2a4a',
           color: '#fff',
           cursor: 'pointer',
-          fontSize: '24px',
+          fontSize: '28px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -71,11 +71,12 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
           margin: 0,
           transition: 'all 0.2s',
           touchAction: 'manipulation',
+          position: 'relative',
         }}
         aria-label="Menu"
         aria-expanded={isOpen}
       >
-        <span style={{ display: 'block', lineHeight: 1, transform: 'translateY(1px)' }}>
+        <span style={{ position: 'relative', top: '1px' }}>
           {isOpen ? '✕' : '☰'}
         </span>
       </button>
