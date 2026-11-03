@@ -2,9 +2,11 @@ import { memo, useState, useRef, useEffect } from 'react';
 
 interface HamburgerMenuProps {
   onClear: () => void;
+  onOpen: () => void;
+  onSave: () => void;
 }
 
-export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerMenuProps) {
+export const HamburgerMenu = memo(function HamburgerMenu({ onClear, onOpen, onSave }: HamburgerMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -33,6 +35,16 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
 
   const handleClearClick = () => {
     onClear();
+    setIsOpen(false);
+  };
+
+  const handleOpenClick = () => {
+    onOpen();
+    setIsOpen(false);
+  };
+
+  const handleSaveClick = () => {
+    onSave();
     setIsOpen(false);
   };
 
@@ -96,6 +108,60 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
           }}
           role="menu"
         >
+          <button
+            onPointerDown={(e) => {
+              e.preventDefault();
+              handleSaveClick();
+            }}
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              backgroundColor: 'transparent',
+              border: 'none',
+              color: '#fff',
+              fontSize: '14px',
+              textAlign: 'left',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              touchAction: 'manipulation',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0f3460';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+            }}
+            role="menuitem"
+          >
+            💾 Save
+          </button>
+          <button
+            onPointerDown={(e) => {
+              e.preventDefault();
+              handleOpenClick();
+            }}
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              backgroundColor: 'transparent',
+              border: 'none',
+              color: '#fff',
+              fontSize: '14px',
+              textAlign: 'left',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              touchAction: 'manipulation',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0f3460';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+            }}
+            role="menuitem"
+          >
+            📂 Open
+          </button>
           <button
             onPointerDown={(e) => {
               e.preventDefault();

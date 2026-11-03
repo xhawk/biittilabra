@@ -17,6 +17,8 @@ export const MobileSequencer = memo(function MobileSequencer() {
     newSong,
     toggleStep,
     advancePlayhead,
+    exportSong,
+    importSong,
   } = useSong();
 
   const { triggerSound, initializeAudio, isInitialized } = useAudio();
@@ -74,6 +76,25 @@ export const MobileSequencer = memo(function MobileSequencer() {
     newSong();
   }, [newSong]);
 
+  // Handle open file
+  const handleOpen = useCallback(() => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        importSong(file);
+      }
+    };
+    input.click();
+  }, [importSong]);
+
+  // Handle save
+  const handleSave = useCallback(() => {
+    exportSong();
+  }, [exportSong]);
+
   // Set up the sequencer
   useSequencer({ 
     triggerSound, 
@@ -122,7 +143,7 @@ export const MobileSequencer = memo(function MobileSequencer() {
               gap: '12px',
             }}
           >
-            <HamburgerMenu onClear={handleClear} />
+            <HamburgerMenu onClear={handleClear} onOpen={handleOpen} onSave={handleSave} />
             <span style={{ fontWeight: 600, color: '#fff' }}>
               Biittilabra
             </span>
