@@ -111,6 +111,33 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onNew, onOpen, onSave
           <button
             onPointerDown={(e) => {
               e.preventDefault();
+              handleNewClick();
+            }}
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              backgroundColor: 'transparent',
+              border: 'none',
+              color: '#fff',
+              fontSize: '14px',
+              textAlign: 'left',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              touchAction: 'manipulation',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0f3460';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+            }}
+            role="menuitem"
+          >
+            ✨ New
+          </button>
+          <button
+            onPointerDown={(e) => {
+              e.preventDefault();
               handleSaveClick();
             }}
             style={{
@@ -161,33 +188,6 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onNew, onOpen, onSave
             role="menuitem"
           >
             📂 Open
-          </button>
-          <button
-            onPointerDown={(e) => {
-              e.preventDefault();
-              handleNewClick();
-            }}
-            style={{
-              width: '100%',
-              padding: '12px 16px',
-              backgroundColor: 'transparent',
-              border: 'none',
-              color: '#fff',
-              fontSize: '14px',
-              textAlign: 'left',
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              touchAction: 'manipulation',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#0f3460';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
-            }}
-            role="menuitem"
-          >
-            ✨ New
           </button>
         </div>
       )}
