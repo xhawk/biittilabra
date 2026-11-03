@@ -143,7 +143,7 @@ export const MobileSequencer = memo(function MobileSequencer() {
               gap: '12px',
             }}
           >
-            <HamburgerMenu onClear={handleClear} onOpen={handleOpen} onSave={handleSave} />
+            <HamburgerMenu onNew={handleClear} onOpen={handleOpen} onSave={handleSave} />
             <span style={{ fontWeight: 600, color: '#fff' }}>
               Biittilabra
             </span>

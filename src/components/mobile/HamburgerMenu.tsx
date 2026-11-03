@@ -1,12 +1,12 @@
 import { memo, useState, useRef, useEffect } from 'react';
 
 interface HamburgerMenuProps {
-  onClear: () => void;
+  onNew: () => void;
   onOpen: () => void;
   onSave: () => void;
 }
 
-export const HamburgerMenu = memo(function HamburgerMenu({ onClear, onOpen, onSave }: HamburgerMenuProps) {
+export const HamburgerMenu = memo(function HamburgerMenu({ onNew, onOpen, onSave }: HamburgerMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -33,8 +33,8 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear, onOpen, onSa
     setIsOpen(prev => !prev);
   };
 
-  const handleClearClick = () => {
-    onClear();
+  const handleNewClick = () => {
+    onNew();
     setIsOpen(false);
   };
 
@@ -165,7 +165,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear, onOpen, onSa
           <button
             onPointerDown={(e) => {
               e.preventDefault();
-              handleClearClick();
+              handleNewClick();
             }}
             style={{
               width: '100%',
@@ -187,7 +187,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear, onOpen, onSa
             }}
             role="menuitem"
           >
-            Clear
+            ✨ New
           </button>
         </div>
       )}
