@@ -83,9 +83,9 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
         <div
           style={{
             position: 'absolute',
-            top: '100%',
-            right: 0,
-            marginTop: '4px',
+            left: '100%',
+            top: 0,
+            marginLeft: '4px',
             minWidth: '140px',
             backgroundColor: '#16213e',
             border: '1px solid #0f3460',
