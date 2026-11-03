@@ -1,4 +1,5 @@
-import { memo, useState } from 'react';
+import { memo } from 'react';
+import { HamburgerMenu } from './HamburgerMenu';
 
 interface MobileTransportProps {
   isPlaying: boolean;
@@ -17,29 +18,6 @@ export const MobileTransport = memo(function MobileTransport({
   onTempoChange,
   onClear,
 }: MobileTransportProps) {
-  const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const [clearTimeoutRef, setClearTimeoutRef] = useState<ReturnType<typeof setTimeout> | null>(null);
-
-  // Handle clear with tap-again-to-confirm
-  const handleClearClick = () => {
-    if (showClearConfirm) {
-      // Confirmed - execute clear
-      onClear();
-      setShowClearConfirm(false);
-      if (clearTimeoutRef) {
-        clearTimeout(clearTimeoutRef);
-        setClearTimeoutRef(null);
-      }
-    } else {
-      // Show confirm state briefly
-      setShowClearConfirm(true);
-      const timeout = setTimeout(() => {
-        setShowClearConfirm(false);
-      }, 2000);
-      setClearTimeoutRef(timeout);
-    }
-  };
-
   // Tempo change handler
   const handleTempoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newTempo = parseInt(event.target.value, 10);
@@ -61,65 +39,74 @@ export const MobileTransport = memo(function MobileTransport({
         boxSizing: 'border-box',
       }}
     >
-      {/* Play/Pause button */}
-      <button
-        onPointerDown={(e) => {
-          e.preventDefault();
-          onTogglePlay();
-        }}
+      {/* Left side: Play/Pause and Stop buttons */}
+      <div
         style={{
-          width: '48px',
-          height: '48px',
-          minWidth: '48px',
-          minHeight: '48px',
-          borderRadius: '50%',
-          border: 'none',
-          backgroundColor: isPlaying ? '#2a2a4a' : '#e94560',
-          color: '#fff',
-          cursor: 'pointer',
-          fontSize: '24px',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          transition: 'all 0.2s',
-          boxShadow: isPlaying ? 'none' : '0 0 16px #e94560',
-          touchAction: 'manipulation',
-          opacity: isPlaying ? 0.8 : 1,
+          gap: '8px',
         }}
-        aria-label={isPlaying ? 'Pause' : 'Play'}
       >
-        {isPlaying ? '⏸' : '▶'}
-      </button>
+        {/* Play/Pause button */}
+        <button
+          onPointerDown={(e) => {
+            e.preventDefault();
+            onTogglePlay();
+          }}
+          style={{
+            width: '48px',
+            height: '48px',
+            minWidth: '48px',
+            minHeight: '48px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: isPlaying ? '#2a2a4a' : '#e94560',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transition: 'all 0.2s',
+            boxShadow: isPlaying ? 'none' : '0 0 16px #e94560',
+            touchAction: 'manipulation',
+            opacity: isPlaying ? 0.8 : 1,
+          }}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+        >
+          {isPlaying ? '⏸' : '▶'}
+        </button>
 
-      {/* Stop button */}
-      <button
-        onPointerDown={(e) => {
-          e.preventDefault();
-          onStop();
-        }}
-        disabled={!isPlaying}
-        style={{
-          width: '40px',
-          height: '40px',
-          minWidth: '40px',
-          minHeight: '40px',
-          borderRadius: '50%',
-          border: 'none',
-          backgroundColor: !isPlaying ? '#2a2a4a' : '#0f3460',
-          color: !isPlaying ? '#444' : '#fff',
-          cursor: !isPlaying ? 'not-allowed' : 'pointer',
-          fontSize: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          transition: 'all 0.2s',
-          touchAction: 'manipulation',
-          opacity: !isPlaying ? 0.5 : 1,
-        }}
-        aria-label="Stop"
-      >
-        ⏹
-      </button>
+        {/* Stop button */}
+        <button
+          onPointerDown={(e) => {
+            e.preventDefault();
+            onStop();
+          }}
+          disabled={!isPlaying}
+          style={{
+            width: '40px',
+            height: '40px',
+            minWidth: '40px',
+            minHeight: '40px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: !isPlaying ? '#2a2a4a' : '#0f3460',
+            color: !isPlaying ? '#444' : '#fff',
+            cursor: !isPlaying ? 'not-allowed' : 'pointer',
+            fontSize: '20px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transition: 'all 0.2s',
+            touchAction: 'manipulation',
+            opacity: !isPlaying ? 0.5 : 1,
+          }}
+          aria-label="Stop"
+        >
+          ⏹
+        </button>
+      </div>
 
       {/* Tempo control - slider for mobile */}
       <div
@@ -172,30 +159,8 @@ export const MobileTransport = memo(function MobileTransport({
         </span>
       </div>
 
-      {/* Clear button */}
-      <button
-        onPointerDown={(e) => {
-          e.preventDefault();
-          handleClearClick();
-        }}
-        style={{
-          padding: '10px 16px',
-          minWidth: '60px',
-          backgroundColor: showClearConfirm ? '#e94560' : '#0f3460',
-          border: 'none',
-          borderRadius: '6px',
-          color: '#fff',
-          fontSize: '14px',
-          fontWeight: 600,
-          cursor: 'pointer',
-          transition: 'all 0.2s',
-          touchAction: 'manipulation',
-          boxShadow: showClearConfirm ? '0 0 12px #e94560' : 'none',
-        }}
-        aria-label={showClearConfirm ? 'Confirm clear pattern' : 'Clear pattern'}
-      >
-        {showClearConfirm ? 'SURE?' : 'Clear'}
-      </button>
+      {/* Hamburger menu on the right */}
+      <HamburgerMenu onClear={onClear} />
     </div>
   );
 });
