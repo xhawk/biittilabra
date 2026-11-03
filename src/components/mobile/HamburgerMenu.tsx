@@ -63,9 +63,8 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
           color: '#fff',
           cursor: 'pointer',
           fontSize: '24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: 'grid',
+          placeItems: 'center',
           padding: 0,
           margin: 0,
           transition: 'all 0.2s',
@@ -74,9 +73,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
         aria-label="Menu"
         aria-expanded={isOpen}
       >
-        <div style={{ lineHeight: 1, transform: 'translateY(-2px)' }}>
-          {isOpen ? '✕' : '☰'}
-        </div>
+        {isOpen ? '✕' : '☰'}
       </button>
 
       {/* Menu dropdown */}
