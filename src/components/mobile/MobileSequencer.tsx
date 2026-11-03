@@ -1,6 +1,7 @@
 import { memo, useCallback } from 'react';
 import { MobileGrid } from './MobileGrid';
 import { MobileTransport } from './MobileTransport';
+import { HamburgerMenu } from './HamburgerMenu';
 import { useSong } from '../../hooks/useSong';
 import { useSequencer } from '../../hooks/useSequencer';
 import { useAudio } from '../../hooks/useAudio';
@@ -97,7 +98,7 @@ export const MobileSequencer = memo(function MobileSequencer() {
         MozOsxFontSmoothing: 'grayscale',
       }}
     >
-      {/* Top bar with title and legend */}
+      {/* Top bar with title, hamburger menu, and legend */}
       <div
         style={{
           padding: '12px 16px',
@@ -114,9 +115,18 @@ export const MobileSequencer = memo(function MobileSequencer() {
             alignItems: 'center',
           }}
         >
-          <span style={{ fontWeight: 600, color: '#fff' }}>
-            Biittilabra
-          </span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+            }}
+          >
+            <HamburgerMenu onClear={handleClear} />
+            <span style={{ fontWeight: 600, color: '#fff' }}>
+              Biittilabra
+            </span>
+          </div>
           <span style={{ fontSize: '11px', color: '#666' }}>
             tap cycles: OFF → LO → HI → LO+HI
           </span>
@@ -140,7 +150,6 @@ export const MobileSequencer = memo(function MobileSequencer() {
         onTogglePlay={handleTogglePlay}
         onStop={handleStop}
         onTempoChange={handleTempoChange}
-        onClear={handleClear}
       />
     </div>
   );

@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { HamburgerMenu } from './HamburgerMenu';
 
 interface MobileTransportProps {
   isPlaying: boolean;
@@ -7,7 +6,6 @@ interface MobileTransportProps {
   onTogglePlay: () => void;
   onStop: () => void;
   onTempoChange: (tempo: number) => void;
-  onClear: () => void;
 }
 
 export const MobileTransport = memo(function MobileTransport({
@@ -16,7 +14,6 @@ export const MobileTransport = memo(function MobileTransport({
   onTogglePlay,
   onStop,
   onTempoChange,
-  onClear,
 }: MobileTransportProps) {
   // Tempo change handler
   const handleTempoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -159,8 +156,6 @@ export const MobileTransport = memo(function MobileTransport({
         </span>
       </div>
 
-      {/* Hamburger menu on the right */}
-      <HamburgerMenu onClear={onClear} />
     </div>
   );
 });
