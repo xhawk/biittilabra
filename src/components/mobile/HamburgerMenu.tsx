@@ -66,6 +66,7 @@ export const HamburgerMenu = memo(function HamburgerMenu({ onClear }: HamburgerM
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          lineHeight: 1,
           transition: 'all 0.2s',
           touchAction: 'manipulation',
         }}
