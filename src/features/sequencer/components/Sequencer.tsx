@@ -4,7 +4,6 @@ import { Transport } from '../../transport/components/Transport';
 import { useSong } from '../../song/hooks/useSong';
 import { useSequencer } from '../hooks/useSequencer';
 import { useAudio } from '../../audio/hooks/useAudio';
-import { AddTrack } from './AddTrack';
 
 export const Sequencer = memo(function Sequencer() {
   const {
@@ -14,7 +13,6 @@ export const Sequencer = memo(function Sequencer() {
     toggleStep,
     setTempo,
     setSteps,
-    addTrack,
     removeTrack,
     setTrackName,
     togglePlay,
@@ -95,9 +93,6 @@ export const Sequencer = memo(function Sequencer() {
         onOpen={handleOpen}
         onNew={newSong}
       />
-
-      {/* Add Track */}
-      <AddTrack onAddTrack={addTrack} />
 
       {/* Step numbers header */}
       <div style={{ padding: '16px 24px', maxWidth: '1200px', margin: '0 auto' }}>
