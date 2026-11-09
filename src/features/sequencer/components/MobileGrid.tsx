@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { MobileCell } from './MobileCell';
-import { INSTRUMENT_ORDER, INSTRUMENT_NAMES, INSTRUMENT_ICONS, getCellState } from '../types/types';
+import { INSTRUMENT_ORDER, INSTRUMENT_NAMES, INSTRUMENT_ICONS, getCellState } from '../types/mobileTypes';
 import type { Song } from '../../../lib/types';
 
 interface MobileGridProps {

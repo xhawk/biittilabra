@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import type { CellState } from '../types/types';
-import { INSTRUMENT_COLORS, INSTRUMENT_NAMES } from '../types/types';
+import type { CellState } from '../types/mobileTypes';
+import { INSTRUMENT_COLORS, INSTRUMENT_NAMES } from '../types/mobileTypes';
 
 interface MobileCellProps {
   instrumentId: string;

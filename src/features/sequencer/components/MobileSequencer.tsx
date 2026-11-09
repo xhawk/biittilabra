@@ -1,9 +1,9 @@
 import { memo, useCallback } from 'react';
 import { MobileGrid } from './MobileGrid';
-import { MobileTransport } from './MobileTransport';
-import { HamburgerMenu } from './HamburgerMenu';
+import { MobileTransport } from '../../transport/components/MobileTransport';
+import { HamburgerMenu } from '../../ui/components/HamburgerMenu';
 import { useSong } from '../../song/hooks/useSong';
-import { useSequencer } from '../../sequencer/hooks/useSequencer';
+import { useSequencer } from '../hooks/useSequencer';
 import { useAudio } from '../../audio/hooks/useAudio';
 
 export const MobileSequencer = memo(function MobileSequencer() {

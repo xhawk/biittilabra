@@ -1,6 +1,6 @@
 import { useIsMobile } from '../shared/hooks/useIsMobile';
 import { Sequencer } from '../features/sequencer/components/Sequencer';
-import { MobileSequencer } from '../features/mobile/components/MobileSequencer';
+import { MobileSequencer } from '../features/sequencer/components/MobileSequencer';
 
 function App() {
   const isMobile = useIsMobile();
